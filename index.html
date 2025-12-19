@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magical Christmas ✨</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1b2b5a, #040b1f);
+      overflow: hidden;
+      font-family: 'Playfair Display', 'Segoe UI', serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      animation: fadeIn 3s ease forwards, glow 2s infinite alternate;
+    }
+
+    p {
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: fadeIn 3s ease forwards;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4; }
+      to { text-shadow: 0 0 20px #fff, 0 0 50px #f00; }
+    }
+
+    /* Snow */
+    .snow {
+      position: absolute;
+      top: -10px;
+      color: white;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    /* Christmas Tree */
+    .tree {
+      position: absolute;
+      bottom: 40px;
+      width: 0;
+      height: 0;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-bottom: 220px solid #0f9b4a;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .tree::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: -90px;
+      border-left: 90px solid transparent;
+      border-right: 90px solid transparent;
+      border-bottom: 180px solid #0c7a39;
+    }
+
+    .tree::after {
+      content: '';
+      position: absolute;
+      top: 200px;
+      left: -25px;
+      width: 50px;
+      height: 70px;
+      background: #5b3a1e;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Lights */
+    .light {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: blink 1.5s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+      .profile {
+      margin-top: 20px;
+      text-align: center;
+      animation: fadeIn 3s ease forwards;
+      animation-delay: 2.5s;
+      opacity: 0;
+    }
+
+    .profile img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    .profile h2 {
+      margin-top: 12px;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-top: 14px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+      position: relative;
+      z-index: 3; /* ensures name is above tree */
+    }
+</style>
+</head>
+<body>
+
+  <h1>🎄 God Jul 🎄</h1>
+  <p>Ønsker deg og dine en riktig god jul og et godt nyttår ✨</p>
+
+  <div class="profile">
+    <img src="mittbilde.jpg" alt="Mitt bilde" />
+    <h2 class="name"> Ihsan</h2>
+  </div>
+
+  <div class="tree"></div>
+
+  <script>
+    // Snow generator
+    function snow() {
+      const flake = document.createElement('div');
+      flake.className = 'snow';
+      flake.innerHTML = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = Math.random() * 10 + 10 + 'px';
+      flake.style.opacity = Math.random();
+      flake.style.animationDuration = 4 + Math.random() * 6 + 's';
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), 10000);
+    }
+    setInterval(snow, 150);
+
+    // Christmas lights
+    for (let i = 0; i < 20; i++) {
+      const light = document.createElement('div');
+      light.className = 'light';
+      light.style.background = ['red','yellow','blue','green'][Math.floor(Math.random()*4)];
+      light.style.left = 45 + Math.random() * 10 + '%';
+      light.style.top = 60 + Math.random() * 10 + '%';
+      light.style.animationDuration = 1 + Math.random() * 2 + 's';
+      document.body.appendChild(light);
+    }
+  </script>
+</body>
+</html>
